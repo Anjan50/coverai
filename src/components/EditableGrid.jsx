@@ -1,8 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const EditableGrid = ({ organizedData, setOrganizedData, onNext }) => {
   const [editingSection, setEditingSection] = useState(null);
   const [editContent, setEditContent] = useState('');
+
+  // Debug logging
+  useEffect(() => {
+    console.log('EditableGrid received organizedData:', organizedData);
+  }, [organizedData]);
 
   const sections = [
     {

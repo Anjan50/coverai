@@ -74,8 +74,12 @@ CRITICAL INSTRUCTIONS:
    - Show you've done your research on the company
    - Demonstrate genuine interest in the role and company mission
 
+7. **Important:**
+   - Do not add best regards or sencerly or anything at last of the letter.
+   - never use template phrases like "I'm excited to apply for this position and would love the opportunity to contribute to your team." and never use [Your X] in the letter. all requirements should you should assume from the job description and the organized data.
 Write a cover letter that sounds like a real person who is genuinely excited about this opportunity and has done their homework on the company. Make it personal, specific, and authentic.
-
+  - never use "–", "—" in letter.
+  - all details you have to assume I know want blacks when I need to add stuff in side []
 Return only the cover letter text, properly formatted with paragraphs.`;
 
       const response = await callLLM(selectedLLM, apiKey, prompt);

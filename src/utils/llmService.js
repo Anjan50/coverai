@@ -20,7 +20,7 @@ export const callLLM = async (selectedLLM, apiKey, prompt) => {
   }
 };
 
-const callOpenAI = async (apiKey, prompt) => {
+export const callOpenAI = async (apiKey, prompt) => {
   try {
     const openai = new OpenAI({ apiKey });
     const completion = await openai.chat.completions.create({
@@ -44,7 +44,7 @@ const callOpenAI = async (apiKey, prompt) => {
   }
 };
 
-const callGemini = async (apiKey, prompt) => {
+export const callGemini = async (apiKey, prompt) => {
   try {
     const genAI = new GoogleGenerativeAI(apiKey);
     
@@ -75,7 +75,7 @@ const callGemini = async (apiKey, prompt) => {
   }
 };
 
-const callClaude = async (apiKey, prompt) => {
+export const callClaude = async (apiKey, prompt) => {
   try {
     const anthropic = new Anthropic({ 
       apiKey,

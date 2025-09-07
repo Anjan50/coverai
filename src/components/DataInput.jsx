@@ -1,9 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const DataInput = ({ userData, setUserData, onNext }) => {
   const [inputText, setInputText] = useState(userData?.rawText || '');
   const [inputMode, setInputMode] = useState('paragraph');
   const [error, setError] = useState('');
+
+  // Update inputText when userData changes (e.g., from localStorage)
+  useEffect(() => {
+    if (userData?.rawText) {
+      setInputText(userData.rawText);
+    }
+  }, [userData]);
 
   const exampleParagraph = `Anjan Diyora
 github.com/anjan50 | linkedin.com/in/anjandiyora | anjandiyora.tech | diyoraanjan@gmail.com | (919) 527 4100

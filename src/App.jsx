@@ -54,34 +54,98 @@ function App() {
   const [generatedLetter, setGeneratedLetter] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [currentQuote, setCurrentQuote] = useState('');
+  const [hasCompletedSetup, setHasCompletedSetup] = useState(false);
 
   useEffect(() => {
+    console.log('App useEffect running - loading from localStorage...');
+    
     try {
       const savedData = localStorage.getItem('philosophicalCoverLetterData');
+      console.log('Raw localStorage data:', savedData);
+      
       if (savedData) {
         const parsed = JSON.parse(savedData);
-        setUserData(parsed.userData || null);
-        setOrganizedData(parsed.organizedData || null);
-        setSelectedLLM(parsed.selectedLLM || 'gemini');
-        setApiKey(parsed.apiKey || '');
-        setJobDescription(parsed.jobDescription || '');
-        setCustomInstructions(parsed.customInstructions || '');
-        setGeneratedLetter(parsed.generatedLetter || '');
+        console.log('Parsed localStorage data:', parsed);
+        
+        // Debug logging
+        console.log('Loading from localStorage:', {
+          userData: !!parsed.userData,
+          organizedData: !!parsed.organizedData,
+          selectedLLM: parsed.selectedLLM,
+          apiKey: !!parsed.apiKey,
+          hasCompletedSetup: parsed.hasCompletedSetup,
+          fullData: parsed
+        });
+        
+        // Set all state values
+        if (parsed.userData) {
+          console.log('Setting userData:', parsed.userData);
+          setUserData(parsed.userData);
+        }
+        
+        if (parsed.organizedData) {
+          console.log('Setting organizedData:', parsed.organizedData);
+          setOrganizedData(parsed.organizedData);
+        }
+        
+        if (parsed.selectedLLM) {
+          console.log('Setting selectedLLM:', parsed.selectedLLM);
+          setSelectedLLM(parsed.selectedLLM);
+        }
+        
+        if (parsed.apiKey) {
+          console.log('Setting apiKey:', parsed.apiKey);
+          setApiKey(parsed.apiKey);
+        }
+        
+        if (parsed.jobDescription) {
+          console.log('Setting jobDescription:', parsed.jobDescription);
+          setJobDescription(parsed.jobDescription);
+        }
+        
+        if (parsed.customInstructions) {
+          console.log('Setting customInstructions:', parsed.customInstructions);
+          setCustomInstructions(parsed.customInstructions);
+        }
         
         if (parsed.generatedLetter) {
+          console.log('Setting generatedLetter:', parsed.generatedLetter);
+          setGeneratedLetter(parsed.generatedLetter);
+        }
+        
+        if (parsed.hasCompletedSetup !== undefined) {
+          console.log('Setting hasCompletedSetup:', parsed.hasCompletedSetup);
+          setHasCompletedSetup(parsed.hasCompletedSetup);
+        }
+        
+        // Determine which step to go to
+        if (parsed.hasCompletedSetup && parsed.apiKey && parsed.userData && parsed.organizedData) {
+          console.log('Going to step 4 (Quick Start)');
+          setCurrentStep(4);
+        } else if (parsed.generatedLetter) {
+          console.log('Going to step 6 (Edit & Download)');
           setCurrentStep(6);
         } else if (parsed.jobDescription) {
+          console.log('Going to step 4 (Job Details)');
           setCurrentStep(4);
         } else if (parsed.organizedData) {
+          console.log('Going to step 3 (Organize)');
           setCurrentStep(3);
         } else if (parsed.userData) {
+          console.log('Going to step 2 (Input Data)');
           setCurrentStep(2);
         } else if (parsed.apiKey) {
+          console.log('Going to step 2 (Input Data)');
           setCurrentStep(2);
+        } else {
+          console.log('No specific step determined, staying at step 1');
         }
+      } else {
+        console.log('No saved data found in localStorage');
       }
     } catch (error) {
       console.error('Error loading saved data:', error);
+      console.error('Error details:', error.message);
       localStorage.removeItem('philosophicalCoverLetterData');
     }
 
@@ -89,22 +153,36 @@ function App() {
   }, []);
 
   useEffect(() => {
-    try {
-      const dataToSave = {
-        userData,
-        organizedData,
-        selectedLLM,
-        apiKey,
-        jobDescription,
-        customInstructions,
-        generatedLetter,
-        lastUpdated: new Date().toISOString()
-      };
-      localStorage.setItem('philosophicalCoverLetterData', JSON.stringify(dataToSave));
-    } catch (error) {
-      console.error('Error saving data to localStorage:', error);
+    // Only save if we have some data to save (avoid saving empty state on initial load)
+    if (userData || organizedData || apiKey || jobDescription || customInstructions || generatedLetter) {
+      try {
+        const dataToSave = {
+          userData,
+          organizedData,
+          selectedLLM,
+          apiKey,
+          jobDescription,
+          customInstructions,
+          generatedLetter,
+          hasCompletedSetup,
+          lastUpdated: new Date().toISOString()
+        };
+        
+        // Debug logging
+        console.log('Auto-saving to localStorage:', {
+          userData: !!userData,
+          organizedData: !!organizedData,
+          selectedLLM,
+          apiKey: !!apiKey,
+          hasCompletedSetup
+        });
+        
+        localStorage.setItem('philosophicalCoverLetterData', JSON.stringify(dataToSave));
+      } catch (error) {
+        console.error('Error auto-saving data to localStorage:', error);
+      }
     }
-  }, [userData, organizedData, selectedLLM, apiKey, jobDescription, customInstructions, generatedLetter]);
+  }, [userData, organizedData, selectedLLM, apiKey, jobDescription, customInstructions, generatedLetter, hasCompletedSetup]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -112,6 +190,18 @@ function App() {
     }, 30000);
     return () => clearInterval(interval);
   }, []);
+
+  // Debug useEffect to track state changes
+  useEffect(() => {
+    console.log('State updated:', {
+      currentStep,
+      userData: !!userData,
+      organizedData: !!organizedData,
+      selectedLLM,
+      apiKey: !!apiKey,
+      hasCompletedSetup
+    });
+  }, [currentStep, userData, organizedData, selectedLLM, apiKey, hasCompletedSetup]);
 
   const handleDataOrganized = (organized) => {
     setOrganizedData(organized);
@@ -137,8 +227,97 @@ function App() {
     setJobDescription('');
     setCustomInstructions('');
     setGeneratedLetter('');
+    setHasCompletedSetup(false);
     setCurrentStep(1);
     localStorage.removeItem('philosophicalCoverLetterData');
+  };
+
+  const markSetupCompleted = () => {
+    setHasCompletedSetup(true);
+  };
+
+  const changeApiKey = () => {
+    setCurrentStep(1);
+  };
+
+  const manualSaveData = () => {
+    try {
+      const dataToSave = {
+        userData,
+        organizedData,
+        selectedLLM,
+        apiKey,
+        jobDescription,
+        customInstructions,
+        generatedLetter,
+        hasCompletedSetup,
+        lastUpdated: new Date().toISOString()
+      };
+      
+      console.log('Manually saving data:', dataToSave);
+      localStorage.setItem('philosophicalCoverLetterData', JSON.stringify(dataToSave));
+      console.log('Data manually saved to localStorage');
+      
+      // Verify the save worked
+      const verifyData = localStorage.getItem('philosophicalCoverLetterData');
+      if (verifyData) {
+        const parsed = JSON.parse(verifyData);
+        console.log('Verification - data saved correctly:', {
+          userData: !!parsed.userData,
+          organizedData: !!parsed.organizedData,
+          apiKey: !!parsed.apiKey
+        });
+        alert('Data saved successfully!');
+      } else {
+        alert('Error: Data was not saved properly');
+      }
+    } catch (error) {
+      console.error('Error manually saving data:', error);
+      alert('Error saving data. Please try again.');
+    }
+  };
+
+  const debugLocalStorage = () => {
+    try {
+      const savedData = localStorage.getItem('philosophicalCoverLetterData');
+      if (savedData) {
+        const parsed = JSON.parse(savedData);
+        console.log('Current localStorage data:', parsed);
+        alert(`localStorage contains:\n- API Key: ${parsed.apiKey ? 'Yes' : 'No'}\n- User Data: ${parsed.userData ? 'Yes' : 'No'}\n- Organized Data: ${parsed.organizedData ? 'Yes' : 'No'}\n- Setup Complete: ${parsed.hasCompletedSetup ? 'Yes' : 'No'}\n\nCheck console for full data.`);
+      } else {
+        alert('No data found in localStorage');
+      }
+    } catch (error) {
+      console.error('Error reading localStorage:', error);
+      alert('Error reading localStorage data');
+    }
+  };
+
+  const forceReloadData = () => {
+    try {
+      const savedData = localStorage.getItem('philosophicalCoverLetterData');
+      if (savedData) {
+        const parsed = JSON.parse(savedData);
+        console.log('Force reloading data:', parsed);
+        
+        // Force set all state values
+        setUserData(parsed.userData || null);
+        setOrganizedData(parsed.organizedData || null);
+        setSelectedLLM(parsed.selectedLLM || 'gemini');
+        setApiKey(parsed.apiKey || '');
+        setJobDescription(parsed.jobDescription || '');
+        setCustomInstructions(parsed.customInstructions || '');
+        setGeneratedLetter(parsed.generatedLetter || '');
+        setHasCompletedSetup(parsed.hasCompletedSetup || false);
+        
+        alert('Data force reloaded from localStorage!');
+      } else {
+        alert('No data found in localStorage to reload');
+      }
+    } catch (error) {
+      console.error('Error force reloading data:', error);
+      alert('Error reloading data');
+    }
   };
 
   const renderCurrentStep = () => {
@@ -180,7 +359,10 @@ function App() {
               <EditableGrid 
                 organizedData={organizedData}
                 setOrganizedData={setOrganizedData}
-                onNext={() => setCurrentStep(4)}
+                onNext={() => {
+                  markSetupCompleted();
+                  setCurrentStep(4);
+                }}
               />
             )}
           </div>
@@ -194,6 +376,7 @@ function App() {
               customInstructions={customInstructions}
               setCustomInstructions={setCustomInstructions}
               onNext={() => setCurrentStep(5)}
+              isQuickStart={hasCompletedSetup}
             />
           </div>
         );
@@ -238,6 +421,30 @@ function App() {
         <header className="app-header">
           <h1 className="app-title">AI Cover Letter Generator</h1>
           <p className="app-subtitle">Transform your resume into a professional cover letter with AI assistance</p>
+          
+          {/* Data Status Indicator */}
+          <div style={{
+            display: 'flex',
+            justifyContent: 'center',
+            gap: '1rem',
+            marginTop: '1rem',
+            fontSize: '0.8rem',
+            color: 'var(--color-gray-400)',
+            flexWrap: 'wrap'
+          }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+              <span style={{ color: apiKey ? '#51cf66' : '#ff6b6b' }}>●</span>
+              API Key {apiKey ? 'Saved' : 'Missing'}
+            </span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+              <span style={{ color: userData ? '#51cf66' : '#ff6b6b' }}>●</span>
+              Personal Data {userData ? 'Saved' : 'Missing'}
+            </span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+              <span style={{ color: organizedData ? '#51cf66' : '#ff6b6b' }}>●</span>
+              Organized Data {organizedData ? 'Saved' : 'Missing'}
+            </span>
+          </div>
         </header>
 
         <nav className="app-navigation">
@@ -261,8 +468,75 @@ function App() {
           <div style={{ 
             display: 'flex', 
             justifyContent: 'center', 
-            marginTop: '1rem' 
+            gap: '1rem',
+            marginTop: '1rem',
+            flexWrap: 'wrap'
           }}>
+            {hasCompletedSetup && (
+              <button
+                onClick={() => setCurrentStep(4)}
+                className="btn"
+                style={{ 
+                  fontSize: '0.8rem', 
+                  padding: '0.5rem 1rem',
+                  background: 'var(--color-primary)',
+                  color: 'var(--color-white)'
+                }}
+              >
+                <span>⚡</span>
+                Quick Start (Job Only)
+              </button>
+            )}
+            {apiKey && (
+              <button
+                onClick={changeApiKey}
+                className="btn btn-secondary"
+                style={{ 
+                  fontSize: '0.8rem', 
+                  padding: '0.5rem 1rem',
+                  opacity: 0.8
+                }}
+              >
+                <span>🔑</span>
+                Change API Key
+              </button>
+            )}
+            <button
+              onClick={manualSaveData}
+              className="btn btn-secondary"
+              style={{ 
+                fontSize: '0.8rem', 
+                padding: '0.5rem 1rem',
+                opacity: 0.8
+              }}
+            >
+              <span>💾</span>
+              Save Data
+            </button>
+            <button
+              onClick={debugLocalStorage}
+              className="btn btn-secondary"
+              style={{ 
+                fontSize: '0.8rem', 
+                padding: '0.5rem 1rem',
+                opacity: 0.8
+              }}
+            >
+              <span>🔍</span>
+              Debug localStorage
+            </button>
+            <button
+              onClick={forceReloadData}
+              className="btn btn-secondary"
+              style={{ 
+                fontSize: '0.8rem', 
+                padding: '0.5rem 1rem',
+                opacity: 0.8
+              }}
+            >
+              <span>🔄</span>
+              Force Reload Data
+            </button>
             <button
               onClick={clearAllData}
               className="btn btn-secondary"

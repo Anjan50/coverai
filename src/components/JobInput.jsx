@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const JobInput = ({ jobDescription, setJobDescription, customInstructions, setCustomInstructions, onNext }) => {
+const JobInput = ({ jobDescription, setJobDescription, customInstructions, setCustomInstructions, onNext, isQuickStart = false }) => {
   const [error, setError] = useState('');
 
   const exampleJobDescription = `Senior Software Engineer - AI/ML Team
@@ -59,6 +59,24 @@ Our company values innovation, collaboration, and continuous learning. We believ
         Share the vessel of possibility that resonates with your essence. 
         Let the machine understand the alignment between your truth and this opportunity.
       </p>
+
+      {isQuickStart && (
+        <div style={{
+          padding: '1rem',
+          background: 'rgba(0, 255, 0, 0.1)',
+          border: '1px solid rgba(0, 255, 0, 0.3)',
+          borderRadius: '0.75rem',
+          color: '#51cf66',
+          marginBottom: '1.5rem',
+          fontStyle: 'italic',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.5rem'
+        }}>
+          <span>⚡</span>
+          <strong>Quick Start Mode:</strong> Your personal data and API key are already saved. Just enter the job details below to generate a new cover letter!
+        </div>
+      )}
 
       <form onSubmit={handleSubmit}>
         <div className="form-group">

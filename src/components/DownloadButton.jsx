@@ -6,9 +6,47 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
   const [customFileName, setCustomFileName] = useState('');
   const [savedLetters, setSavedLetters] = useState([]);
   const [showSavedLetters, setShowSavedLetters] = useState(false);
+  
+  // Editable applicant data
+  const [applicantData, setApplicantData] = useState({
+    name: 'Anjan Diyora',
+    degree: 'Masters in Computer Science',
+    university: 'North Carolina State University',
+    phone: '(919) 527-4100',
+    email: 'diyoraanjan@gmail.com'
+  });
 
-  // Load saved letters from localStorage
+  // Extract company name from job description
+  const extractCompanyName = (jobDesc) => {
+    if (!jobDesc) return '';
+    
+    // Common patterns for company names in job descriptions
+    const patterns = [
+      /(?:at|@|for|with)\s+([A-Z][a-zA-Z\s&.,-]+?)(?:\s+(?:is|are|seeks|seeking|looking|hiring))/i,
+      /(?:company|organization|firm|corporation|inc|llc|ltd):\s*([A-Z][a-zA-Z\s&.,-]+)/i,
+      /(?:we are|we're)\s+([A-Z][a-zA-Z\s&.,-]+?)(?:\s+(?:and|,|\.|!|\?|$))/i,
+      /(?:join|work at|work for)\s+([A-Z][a-zA-Z\s&.,-]+?)(?:\s+(?:and|,|\.|!|\?|$))/i,
+      /([A-Z][a-zA-Z\s&.,-]+?)\s+(?:is|are)\s+(?:seeking|looking|hiring)/i
+    ];
+    
+    for (const pattern of patterns) {
+      const match = jobDesc.match(pattern);
+      if (match && match[1]) {
+        let company = match[1].trim();
+        // Clean up the company name
+        company = company.replace(/[.,!?]$/, '').trim();
+        if (company.length > 2 && company.length < 50) {
+          return company;
+        }
+      }
+    }
+    
+    return '';
+  };
+
+  // Load saved data from localStorage
   useEffect(() => {
+    // Load saved letters
     const saved = localStorage.getItem('savedCoverLetters');
     console.log('Loading saved letters from localStorage:', saved);
     if (saved) {
@@ -22,7 +60,40 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
     } else {
       console.log('No saved letters found in localStorage');
     }
-  }, []);
+
+    // Load applicant data
+    const savedApplicantData = localStorage.getItem('applicantData');
+    if (savedApplicantData) {
+      try {
+        const parsed = JSON.parse(savedApplicantData);
+        setApplicantData(parsed);
+        console.log('Loaded applicant data:', parsed);
+      } catch (error) {
+        console.error('Error loading applicant data:', error);
+      }
+    }
+
+    // Extract company name from job description
+    if (jobDescription) {
+      const extractedCompany = extractCompanyName(jobDescription);
+      if (extractedCompany) {
+        setCompanyName(extractedCompany);
+        console.log('Extracted company name:', extractedCompany);
+      }
+    }
+  }, [jobDescription]);
+
+  // Save applicant data to localStorage
+  const saveApplicantData = () => {
+    try {
+      localStorage.setItem('applicantData', JSON.stringify(applicantData));
+      console.log('Applicant data saved:', applicantData);
+      alert('Applicant data saved successfully!');
+    } catch (error) {
+      console.error('Error saving applicant data:', error);
+      alert('Error saving applicant data');
+    }
+  };
 
   // Save letter to localStorage
   const saveLetter = () => {
@@ -39,7 +110,7 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
       jobDescription: jobDescription,
       organizedData: organizedData,
       createdAt: new Date().toISOString(),
-      fileName: customFileName.trim() || `Anjan_cover_${(companyName || 'company').replace(/[^a-zA-Z0-9\s]/g, '').replace(/\s+/g, '_').toLowerCase()}_${new Date().toISOString().split('T')[0]}.pdf`
+      fileName: customFileName.trim() || `Anjan_cover_${(companyName || 'company').replace(/[^a-zA-Z0-9\s]/g, '').replace(/\s+/g, '_').toLowerCase()}.pdf`
     };
 
     console.log('Saving new letter:', newLetter);
@@ -127,16 +198,9 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
         return 'Company Name';
       };
 
-      // Extract applicant name from organized data
-      const extractApplicantName = () => {
-        if (organizedData && organizedData.background) {
-          const background = organizedData.background.toLowerCase();
-          if (background.includes('i am') || background.includes('my name is')) {
-            const match = background.match(/(?:i am|my name is)\s+([a-zA-Z\s]+)/);
-            if (match) return match[1].trim();
-          }
-        }
-        return 'Anjan Diyora';
+      // Use editable applicant data
+      const getApplicantName = () => {
+        return applicantData.name || 'Your Name';
       };
 
       // Extract hiring manager name if available
@@ -157,7 +221,7 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
       };
 
       const finalCompanyName = extractCompanyName();
-      const applicantName = extractApplicantName();
+      const applicantName = getApplicantName();
       const hiringManager = extractHiringManager();
       const today = new Date().toLocaleDateString('en-US', { 
         year: 'numeric', 
@@ -170,28 +234,26 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
 
       // Header Section - Compact Layout with consistent font size
       const drawHeader = () => {
-        // Applicant's Contact Information (Top Left) - Minimal
+        // Applicant's Contact Information (Top Left) - Editable
         doc.setFontSize(11);
         doc.setFont('helvetica', 'normal');
         doc.setTextColor(0, 0, 0);
         doc.text(applicantName, margin, yPosition);
         yPosition += 5;
-        doc.text('Masters in Computer Science', margin, yPosition);
+        doc.text(applicantData.degree, margin, yPosition);
         yPosition += 5;
-        doc.text('North Carolina State University', margin, yPosition);
+        doc.text(applicantData.university, margin, yPosition);
         yPosition += 5;
-        doc.text('Phone: (919) 527-4100', margin, yPosition);
+        doc.text(`Phone: ${applicantData.phone}`, margin, yPosition);
         yPosition += 5;
-        doc.text('Email: diyoraanjan@gmail.com', margin, yPosition);
+        doc.text(`Email: ${applicantData.email}`, margin, yPosition);
         yPosition += 8;
 
         // Date (Top Right)
         doc.text(today, pageWidth - margin, margin, { align: 'right' });
 
-        // Company Information (Below date) - Minimal
-        let companyY = margin + 25;
-        doc.text(finalCompanyName, pageWidth - margin, companyY, { align: 'right' });
-        yPosition = Math.max(yPosition, companyY + 8);
+        // Company Information removed from PDF - only used for filename
+        // No company name displayed in PDF content
 
         // Salutation (without "Dear")
         const salutation = hiringManager ? 
@@ -302,14 +364,13 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
       yPosition += 8;
       doc.text(applicantName, margin, yPosition);
       
-      // Generate filename
+      // Generate filename - Anjan_cover_companyname format
       const cleanCompanyName = finalCompanyName
         .replace(/[^a-zA-Z0-9\s]/g, '')
         .replace(/\s+/g, '_')
         .toLowerCase();
       
-      const timestamp = new Date().toISOString().split('T')[0];
-      const defaultFileName = `Anjan_cover_${cleanCompanyName}_${timestamp}.pdf`;
+      const defaultFileName = `Anjan_cover_${cleanCompanyName}.pdf`;
       const finalFileName = customFileName.trim() ? `${customFileName.trim()}.pdf` : defaultFileName;
       
       doc.save(finalFileName);
@@ -327,6 +388,107 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
         Download your professional cover letter as a PDF with proper formatting and multiple pages if needed.
       </p>
 
+      {/* Editable Applicant Data Section */}
+      <div style={{ 
+        marginTop: '2rem',
+        padding: '1.5rem',
+        background: 'rgba(255, 255, 255, 0.02)',
+        borderRadius: '0.75rem',
+        border: 'var(--border-subtle)'
+      }}>
+        <h3 style={{ 
+          fontFamily: 'var(--font-serif)', 
+          fontSize: '1.1rem', 
+          marginBottom: '1rem', 
+          color: 'var(--color-white)',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.5rem'
+        }}>
+          <span>👤</span>
+          Applicant Information
+        </h3>
+        
+        <div style={{ 
+          display: 'grid', 
+          gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', 
+          gap: '1rem'
+        }}>
+          <div className="form-group">
+            <label className="form-label">Full Name</label>
+            <input
+              type="text"
+              className="form-input"
+              value={applicantData.name}
+              onChange={(e) => setApplicantData({...applicantData, name: e.target.value})}
+              placeholder="Your full name"
+            />
+          </div>
+          
+          <div className="form-group">
+            <label className="form-label">Degree</label>
+            <input
+              type="text"
+              className="form-input"
+              value={applicantData.degree}
+              onChange={(e) => setApplicantData({...applicantData, degree: e.target.value})}
+              placeholder="e.g., Masters in Computer Science"
+            />
+          </div>
+          
+          <div className="form-group">
+            <label className="form-label">University</label>
+            <input
+              type="text"
+              className="form-input"
+              value={applicantData.university}
+              onChange={(e) => setApplicantData({...applicantData, university: e.target.value})}
+              placeholder="e.g., North Carolina State University"
+            />
+          </div>
+          
+          <div className="form-group">
+            <label className="form-label">Phone</label>
+            <input
+              type="text"
+              className="form-input"
+              value={applicantData.phone}
+              onChange={(e) => setApplicantData({...applicantData, phone: e.target.value})}
+              placeholder="e.g., (919) 527-4100"
+            />
+          </div>
+          
+          <div className="form-group">
+            <label className="form-label">Email</label>
+            <input
+              type="email"
+              className="form-input"
+              value={applicantData.email}
+              onChange={(e) => setApplicantData({...applicantData, email: e.target.value})}
+              placeholder="e.g., your.email@example.com"
+            />
+          </div>
+        </div>
+        
+        <div style={{ 
+          display: 'flex', 
+          justifyContent: 'center', 
+          marginTop: '1rem' 
+        }}>
+          <button
+            onClick={saveApplicantData}
+            className="btn btn-secondary"
+            style={{ 
+              fontSize: '0.9rem', 
+              padding: '0.5rem 1rem'
+            }}
+          >
+            <span>💾</span>
+            Save Applicant Data
+          </button>
+        </div>
+      </div>
+
       <div style={{ 
         display: 'grid', 
         gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', 
@@ -336,7 +498,7 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
         <div className="form-group">
           <label className="form-label">
             <span style={{ marginRight: '0.5rem' }}>🏢</span>
-            Company Name (Optional)
+            Company Name (For Filename Only)
           </label>
           <input
             type="text"
@@ -351,7 +513,7 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
             fontSize: '0.9rem', 
             fontStyle: 'italic' 
           }}>
-            Leave blank to auto-detect from job description
+            Used only for PDF filename (Anjan_cover_companyname.pdf). Not displayed in PDF content.
           </p>
         </div>
 

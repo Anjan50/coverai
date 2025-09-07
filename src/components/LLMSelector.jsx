@@ -1,8 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { testApiKey, validateApiKeyFormat } from '../utils/apiTester.js';
 
 const LLMSelector = ({ selectedLLM, setSelectedLLM, apiKey, setApiKey, onNext }) => {
   const [showKey, setShowKey] = useState(false);
   const [error, setError] = useState('');
+  const [isTestingApi, setIsTestingApi] = useState(false);
+  const [apiTestResult, setApiTestResult] = useState(null);
+
+  // Debug logging
+  useEffect(() => {
+    console.log('LLMSelector received apiKey:', !!apiKey, 'selectedLLM:', selectedLLM);
+  }, [apiKey, selectedLLM]);
 
   const llmOptions = [
     {
@@ -52,6 +60,40 @@ const LLMSelector = ({ selectedLLM, setSelectedLLM, apiKey, setApiKey, onNext })
 
   const selectedOption = llmOptions.find(opt => opt.id === selectedLLM);
 
+  const handleTestApiKey = async () => {
+    if (!apiKey.trim()) {
+      setError('Please enter an API key first.');
+      return;
+    }
+
+    // Validate format first
+    const formatCheck = validateApiKeyFormat(selectedLLM, apiKey);
+    if (!formatCheck.valid) {
+      setError(formatCheck.message);
+      return;
+    }
+
+    setIsTestingApi(true);
+    setError('');
+    setApiTestResult(null);
+
+    try {
+      const result = await testApiKey(selectedLLM, apiKey);
+      setApiTestResult(result);
+      
+      if (result.success) {
+        setError('');
+      } else {
+        setError(result.message);
+      }
+    } catch (error) {
+      setError('Failed to test API key. Please try again.');
+      setApiTestResult({ success: false, message: 'Test failed' });
+    } finally {
+      setIsTestingApi(false);
+    }
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     
@@ -60,15 +102,9 @@ const LLMSelector = ({ selectedLLM, setSelectedLLM, apiKey, setApiKey, onNext })
       return;
     }
 
-    // Basic validation for different API key formats
-    const keyValidation = {
-      openai: /^sk-[a-zA-Z0-9]{32,}$/,
-      gemini: /^AIza[a-zA-Z0-9_-]{35}$/,
-      claude: /^sk-ant-[a-zA-Z0-9]{32,}$/
-    };
-
-    if (!keyValidation[selectedLLM].test(apiKey.trim())) {
-      setError('The key appears to be of incorrect form. Verify its authenticity.');
+    // If we haven't tested the API key yet, test it first
+    if (!apiTestResult || !apiTestResult.success) {
+      setError('Please test your API key first to ensure it works.');
       return;
     }
 
@@ -79,6 +115,7 @@ const LLMSelector = ({ selectedLLM, setSelectedLLM, apiKey, setApiKey, onNext })
   const clearApiKey = () => {
     setApiKey('');
     setError('');
+    setApiTestResult(null);
   };
 
   return (
@@ -201,7 +238,38 @@ const LLMSelector = ({ selectedLLM, setSelectedLLM, apiKey, setApiKey, onNext })
           </div>
         )}
 
+        {apiTestResult && (
+          <div style={{
+            padding: '1rem',
+            background: apiTestResult.success ? 'rgba(0, 255, 0, 0.1)' : 'rgba(255, 0, 0, 0.1)',
+            border: `1px solid ${apiTestResult.success ? 'rgba(0, 255, 0, 0.3)' : 'rgba(255, 0, 0, 0.3)'}`,
+            borderRadius: '0.75rem',
+            color: apiTestResult.success ? '#51cf66' : '#ff6b6b',
+            marginBottom: '1.5rem',
+            fontStyle: 'italic',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem'
+          }}>
+            <span>{apiTestResult.success ? '✅' : '❌'}</span>
+            {apiTestResult.message}
+          </div>
+        )}
+
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', marginTop: '2rem' }}>
+          <button
+            type="button"
+            onClick={handleTestApiKey}
+            disabled={isTestingApi || !apiKey.trim()}
+            className="btn btn-secondary"
+            style={{ 
+              opacity: isTestingApi || !apiKey.trim() ? 0.6 : 1,
+              cursor: isTestingApi || !apiKey.trim() ? 'not-allowed' : 'pointer'
+            }}
+          >
+            <span>{isTestingApi ? '⏳' : '🧪'}</span>
+            {isTestingApi ? 'Testing...' : 'Test API Key'}
+          </button>
           <button type="submit" className="btn">
             <span>✨</span>
             Continue to Data Input
