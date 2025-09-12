@@ -49,7 +49,7 @@ export const validateApiKeyFormat = (provider, apiKey) => {
   const keyValidation = {
     openai: /^sk-[a-zA-Z0-9]{32,}$/,
     gemini: /^AIza[a-zA-Z0-9_-]{35}$/,
-    claude: /^sk-ant-[a-zA-Z0-9]{32,}$/
+    claude: /^sk-ant-[a-zA-Z0-9_-]{50,}$/ // Updated to allow longer keys and hyphens
   };
 
   if (!keyValidation[provider]) {
@@ -60,7 +60,7 @@ export const validateApiKeyFormat = (provider, apiKey) => {
     const formatMessages = {
       openai: 'OpenAI keys should start with "sk-" followed by 32+ characters',
       gemini: 'Gemini keys should start with "AIza" followed by 35 characters',
-      claude: 'Claude keys should start with "sk-ant-" followed by 32+ characters'
+      claude: 'Claude keys should start with "sk-ant-" followed by 50+ characters'
     };
     return { valid: false, message: formatMessages[provider] };
   }

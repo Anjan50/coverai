@@ -83,7 +83,7 @@ export const callClaude = async (apiKey, prompt) => {
     });
     
     const message = await anthropic.messages.create({
-      model: 'claude-3-5-sonnet-latest',
+      model: 'claude-3-5-sonnet-20241022', // Updated to correct model name
       max_tokens: 2000,
       messages: [{ role: 'user', content: prompt }]
     });
@@ -97,6 +97,8 @@ export const callClaude = async (apiKey, prompt) => {
       throw new Error('Rate limit exceeded');
     } else if (error.status === 402) {
       throw new Error('Insufficient credits');
+    } else if (error.message?.includes('model access')) {
+      throw new Error('Model access denied or unavailable. Check your API key permissions or regional restrictions.');
     } else {
       throw new Error(error.message || 'Claude API request failed');
     }
