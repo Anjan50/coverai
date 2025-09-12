@@ -469,6 +469,57 @@ body {
   font-size: clamp(0.85rem, 1.5vw, 1rem);
 }
 
+/* Provider chooser */
+.provider-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.provider-card {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: var(--border-medium);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  color: var(--color-white);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.provider-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-white);
+  box-shadow: var(--shadow-medium);
+}
+
+.provider-card.active {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-white);
+  box-shadow: var(--shadow-strong);
+}
+
+.provider-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.provider-icon {
+  font-size: 1.1rem;
+}
+
+.provider-name {
+  font-family: var(--font-serif);
+}
+
+.provider-desc {
+  color: var(--color-gray-400);
+  font-size: 0.95rem;
+}
+
 /* Table styles */
 table {
   width: 100%;

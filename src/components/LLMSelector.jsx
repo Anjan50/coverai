@@ -132,17 +132,29 @@ const LLMSelector = ({ selectedLLM, setSelectedLLM, apiKey, setApiKey, onNext })
             <span style={{ marginRight: '0.5rem' }}>🔑</span>
             AI Provider
           </label>
-          <select
-            className="form-select"
-            value={selectedLLM}
-            onChange={(e) => setSelectedLLM(e.target.value)}
-          >
-            {llmOptions.map((option) => (
-              <option key={option.id} value={option.id}>
-                {option.name} {option.id === 'gemini' ? '(Recommended)' : ''}
-              </option>
-            ))}
-          </select>
+          <div className="provider-grid" role="listbox" aria-label="AI Provider">
+            {llmOptions.map((option) => {
+              const isActive = selectedLLM === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={`provider-card ${isActive ? 'active' : ''}`}
+                  aria-selected={isActive}
+                  role="option"
+                  onClick={() => setSelectedLLM(option.id)}
+                >
+                  <div className="provider-card-header">
+                    <span className="provider-icon" aria-hidden>🤖</span>
+                    <span className="provider-name">
+                      {option.name} {option.id === 'gemini' ? '(Recommended)' : ''}
+                    </span>
+                  </div>
+                  <p className="provider-desc">{option.description}</p>
+                </button>
+              );
+            })}
+          </div>
           <p style={{ marginTop: '0.75rem', color: 'var(--color-gray-400)', fontSize: '0.95rem', fontStyle: 'italic' }}>
             {selectedOption?.description}
           </p>
