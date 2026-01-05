@@ -1,37 +1,75 @@
-# Philosophical Cover Letter Forge
+# CoverAI – LLM-Powered Cover Letter Generator
 
-A meditative web application for crafting cover letters infused with philosophical depth, inspired by the wisdom of thinkers like Naval Ravikant. Built with React.js and Vite, featuring a minimalist black-and-white aesthetic that evokes timeless wisdom and introspection.
+A modern web application that transforms your resume and professional data into AI-generated, personalized cover letters. Built with React, TypeScript, and Vite, featuring multi-LLM support (OpenAI, Google Gemini, Anthropic Claude) and professional PDF export capabilities.
+
+![CoverAI Screenshot](screenshots/01-setup-api-key.png)
 
 ## 🌟 Features
 
-### Philosophical Aesthetic
-- **Minimalist Design**: Clean black-and-white theme with subtle gray accents
-- **Elegant Typography**: Serif fonts (Playfair Display, EB Garamond) for headings and philosophical quotes
-- **Grid System**: Subtle grid lines visible on hover, creating a structured yet ethereal feel
-- **Meditative Experience**: Subtle animations and philosophical quotes throughout the interface
+### Multi-LLM Support
+- **OpenAI ChatGPT**: Leverage GPT models for intelligent content generation
+- **Google Gemini**: Utilize Google's advanced AI capabilities (Recommended)
+- **Anthropic Claude**: Access Claude's thoughtful and precise language generation
+- **Easy Switching**: Seamlessly switch between providers based on your needs
 
-### Core Functionality
-- **LLM Integration**: Support for OpenAI ChatGPT, Google Gemini, and Anthropic Claude
-- **Data Organization**: Raw JSON input transformed into structured, editable categories
-- **Philosophical Prompts**: Contextual guidance inspired by Naval Ravikant's wisdom
-- **Rich Text Editing**: Advanced editor for refining generated cover letters
-- **PDF Export**: Download cover letters with the same philosophical aesthetic
+### Intelligent Data Processing
+- **Flexible Input**: Accept resume data in multiple formats (plain text, structured JSON)
+- **AI-Powered Organization**: Automatically structure and categorize your professional information
+- **Editable Categories**: Review and refine organized data across Philosophy, Work Experience, Projects, Background, and Skills
+- **Smart Analysis**: AI extracts key insights from your narrative
 
-### Workflow
-1. **Essence Selection**: Choose your preferred LLM and provide API key
-2. **Raw Data Input**: Share your experience in JSON format
-3. **Data Organization**: LLM structures your information into philosophical categories
-4. **Refinement**: Edit organized data with philosophical prompts
-5. **Opportunity Input**: Provide job description and custom instructions
-6. **Letter Forge**: LLM researches and generates a philosophical cover letter
-7. **Final Refinement**: Edit and download your cover letter as PDF
+### Professional Cover Letter Generation
+- **Job-Specific Tailoring**: Deep analysis of job descriptions to create targeted cover letters
+- **Custom Instructions**: Provide specific guidance for tone, emphasis, and key points
+- **Rich Text Editing**: Built-in editor with formatting tools (bold, italic, headings)
+- **Real-time Preview**: See your cover letter as you edit
+
+### Export & Management
+- **PDF Export**: Download professionally formatted PDFs with proper typography
+- **Data Persistence**: All data saved locally in browser storage
+- **Letter History**: Save and manage multiple cover letters
+- **Applicant Information**: Store and reuse your contact details
+
+## 📸 Screenshots
+
+### 1. Setup & API Configuration
+![Setup Screen](screenshots/01-setup-api-key.png)
+Choose your preferred AI provider and securely configure your API key. All keys are stored locally and never sent to external servers.
+
+### 2. Data Input
+![Input Data Screen](screenshots/02-input-data.png)
+Paste your resume or professional information in any format. The AI will automatically organize it into structured categories.
+
+### 3. AI Processing
+![Organize Processing](screenshots/03-organize-processing.png)
+Watch as the AI analyzes your narrative, extracting key information about your experience, skills, and background.
+
+### 4. Organized Data Review
+![Organized Wisdom](screenshots/04-organized-wisdom.png)
+Review and refine your organized data across Philosophy, Work Experience, Projects, Background, and Skills. Each section is fully editable.
+
+### 5. Job Details Input
+![Job Details](screenshots/05-job-details.png)
+Provide the job description and optional custom instructions. The AI will analyze the role and align your experience with the opportunity.
+
+### 6. Cover Letter Editor
+![Edit & Download](screenshots/06-edit-download.png)
+Edit your generated cover letter with rich text formatting tools. Make it perfect before downloading.
+
+### 7. PDF Export
+![PDF Preview](screenshots/07-pdf-preview.png)
+Download your cover letter as a professionally formatted PDF with proper typography and layout.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js (version 16 or higher)
-- npm or yarn
-- API keys for your chosen LLM provider
+
+- **Node.js** (version 16 or higher)
+- **npm** or **yarn**
+- **API Key** for at least one LLM provider:
+  - [OpenAI API Key](https://platform.openai.com/api-keys)
+  - [Google Gemini API Key](https://makersuite.google.com/app/apikey) (Recommended)
+  - [Anthropic Claude API Key](https://console.anthropic.com/)
 
 ### Installation
 
@@ -60,112 +98,117 @@ A meditative web application for crafting cover letters infused with philosophic
 npm run build
 ```
 
-## 🔧 Configuration
+The production build will be available in the `dist` directory.
 
-### LLM API Keys
+## 📖 Usage Guide
 
-The application supports three LLM providers. You'll need to obtain API keys from:
+### Step 1: Setup
+1. Select your preferred AI provider (Gemini recommended)
+2. Enter your API key securely
+3. Test the connection to ensure everything works
 
-- **OpenAI**: [OpenAI API](https://platform.openai.com/api-keys)
-- **Google Gemini**: [Google AI Studio](https://makersuite.google.com/app/apikey)
-- **Anthropic Claude**: [Anthropic Console](https://console.anthropic.com/)
+### Step 2: Input Your Data
+1. Choose between Resume Format or JSON Format
+2. Paste your resume, CV, or professional information
+3. Click "Organize with AI" to process your data
 
-### Data Structure
+### Step 3: Review & Organize
+1. Review the AI-organized data across all categories
+2. Edit any section to refine the content
+3. Ensure all information accurately represents your background
 
-Your JSON input should follow this structure:
+### Step 4: Job Details
+1. Paste the job description
+2. Optionally add custom instructions for the cover letter
+3. Click "Forge the Letter" to generate
 
-```json
-{
-  "philosophy": "Your worldview and approach to life and work...",
-  "work": "Your professional journey and experience...",
-  "projects": "Key projects and achievements...",
-  "background": "Educational and personal history...",
-  "skills": "Technical and soft skills..."
-}
+### Step 5: Edit & Download
+1. Review the generated cover letter
+2. Use formatting tools to emphasize key points
+3. Edit content as needed
+4. Enter applicant information
+5. Download as PDF or save for later
+
+## 🏗️ Technology Stack
+
+### Frontend
+- **React 19** - Modern UI library
+- **TypeScript** - Type-safe development
+- **Vite** - Fast build tool and dev server
+- **CSS3** - Custom styling with modern features
+
+### AI Integration
+- **OpenAI SDK** - ChatGPT integration
+- **Google Generative AI SDK** - Gemini integration
+- **Anthropic SDK** - Claude integration
+
+### PDF Generation
+- **jsPDF** - Client-side PDF generation
+- **html2canvas** - HTML to image conversion
+
+### Data Management
+- **localStorage** - Client-side data persistence
+- **React State Management** - Component-level state
+
+## 📁 Project Structure
+
 ```
-
-## 🎨 Design Philosophy
-
-### Aesthetic Principles
-- **Monochrome Palette**: Strictly black, white, and subtle grays
-- **Typography Hierarchy**: Serif fonts for philosophical elements, sans-serif for readability
-- **Grid System**: Visible grid lines that organize content with mathematical precision
-- **Minimalist Approach**: Every element serves a purpose, no decorative flourishes
-
-### Philosophical Integration
-- **Naval Ravikant Inspiration**: Focus on first principles, leverage, and personal sovereignty
-- **Wisdom Language**: UI text uses profound, sparse language
-- **Meditative Experience**: Subtle animations and philosophical quotes
-- **Intentional Design**: Every interaction is a meditation on purpose
-
-## 🏗️ Architecture
-
-### Technology Stack
-- **Frontend**: React.js with Vite
-- **Styling**: CSS with custom properties and philosophical design system
-- **Rich Text**: React Quill for advanced editing
-- **PDF Generation**: jsPDF for document export
-- **LLM Integration**: Direct API calls to OpenAI, Google, and Anthropic
-
-### Component Structure
-```
-src/
-├── components/
-│   ├── AppWrapper.jsx          # Theme wrapper
-│   ├── LLMSelector.jsx         # API key management
-│   ├── DataInput.jsx           # JSON input and validation
-│   ├── DataOrganizer.jsx       # LLM data structuring
-│   ├── EditableGrid.jsx        # Grid-based data editing
-│   ├── JobInput.jsx            # Job description input
-│   ├── LetterGenerator.jsx     # LLM cover letter generation
-│   ├── LetterEditor.jsx        # Rich text editing
-│   └── DownloadButton.jsx      # PDF export
-├── utils/
-│   └── llmService.js           # LLM API integration
-├── App.jsx                     # Main application
-└── App.css                     # Philosophical styling
+coverai/
+├── src/
+│   ├── components/
+│   │   ├── AppWrapper.jsx          # Main app wrapper with theme
+│   │   ├── LLMSelector.jsx         # AI provider selection & API key management
+│   │   ├── DataInput.jsx           # Resume/data input interface
+│   │   ├── DataOrganizer.jsx       # AI-powered data organization
+│   │   ├── EditableGrid.jsx        # Grid-based data editing interface
+│   │   ├── JobInput.jsx            # Job description input
+│   │   ├── LetterGenerator.jsx    # Cover letter generation
+│   │   ├── LetterEditor.jsx       # Rich text editor for cover letters
+│   │   └── DownloadButton.jsx     # PDF export functionality
+│   ├── utils/
+│   │   ├── llmService.js           # LLM API integration service
+│   │   └── apiTester.js            # API connection testing
+│   ├── App.jsx                     # Main application component
+│   ├── App.css                     # Global styles
+│   └── main.tsx                    # Application entry point
+├── screenshots/                    # Application screenshots
+├── public/                         # Static assets
+└── dist/                           # Production build output
 ```
 
 ## 🔒 Privacy & Security
 
-- **Local Storage**: All data is stored locally in the browser
-- **No Backend**: No data is sent to external servers except LLM APIs
-- **API Key Security**: Keys are stored securely in localStorage
+- **100% Client-Side**: All processing happens in your browser
+- **Local Storage Only**: Your data never leaves your device
+- **Secure API Keys**: Keys stored securely in browser localStorage
+- **No Backend Required**: No server-side data collection or storage
 - **No User Accounts**: Completely anonymous and private
 
-## 🎯 Usage Guide
+## 🎯 Key Features in Detail
 
-### Step 1: Choose Your Essence
-Select your preferred LLM provider and enter your API key. The application will remember your choice across sessions.
+### Smart Data Organization
+The AI analyzes your input and automatically organizes it into:
+- **Philosophy**: Your worldview, values, and approach to work
+- **Work Experience**: Professional journey, roles, and achievements
+- **Key Projects**: Specific projects showcasing your capabilities
+- **Background**: Educational and personal history
+- **Skills & Competencies**: Technical and soft skills
 
-### Step 2: Pour Forth Your Truth
-Input your experience in JSON format. The application provides an example structure to guide you.
+### Intelligent Cover Letter Generation
+- Analyzes job descriptions for core requirements and company culture
+- Aligns your experience with role-specific needs
+- Generates personalized, professional content
+- Supports custom instructions for tone and emphasis
 
-### Step 3: Witness Organization
-The LLM will analyze your raw data and organize it into philosophical categories with profound insights.
-
-### Step 4: Refine Your Essence
-Edit each category with philosophical prompts guiding your refinement process.
-
-### Step 5: Share the Opportunity
-Provide the job description and any custom instructions for the cover letter generation.
-
-### Step 6: Forge the Letter
-The LLM will research the job deeply and craft a philosophical cover letter in Naval Ravikant's style.
-
-### Step 7: Preserve Your Declaration
-Edit the generated letter and download it as a beautifully formatted PDF.
-
-## 🌟 Philosophical Quotes
-
-The application features rotating philosophical quotes such as:
-- "The cover letter is not a plea, but a declaration of inevitable fit."
-- "In the vast expanse of possibilities, this role calls to my core pursuit of creation."
-- "Words are the vessels of intention; let them carry your essence with precision."
+### Professional PDF Export
+- Clean, professional typography
+- Consistent formatting across pages
+- Automatic filename generation
+- Customizable applicant information
 
 ## 🤝 Contributing
 
-This project embraces the philosophy of collaborative wisdom. Contributions are welcome in the spirit of improving the meditative experience and philosophical depth of the application.
+Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
 
 ## 📄 License
 
@@ -173,10 +216,10 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 🙏 Acknowledgments
 
-- Inspired by the philosophical wisdom of Naval Ravikant
-- Built with modern web technologies for a timeless experience
-- Designed for those who seek meaning in their professional journey
+- Built with modern web technologies for optimal performance
+- Designed for job seekers who want professional, AI-powered cover letters
+- Inspired by the need for personalized, targeted job applications
 
 ---
 
-*"Craft your essence into words that resonate with the cosmos of opportunity."*
+**Built with ❤️ using React, TypeScript, and AI**
