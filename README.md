@@ -53,7 +53,6 @@ Review and refine your organized data across Philosophy, Work Experience, Projec
 Provide the job description and optional custom instructions. The AI will analyze the role and align your experience with the opportunity.
 
 ### 6. Cover Letter Editor
-![Edit & Download](screenshots/06-edit-download.png)
 Edit your generated cover letter with rich text formatting tools. Make it perfect before downloading.
 
 ### 7. PDF Export
