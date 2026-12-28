@@ -45,7 +45,6 @@ Paste your resume or professional information in any format. The AI will automat
 Watch as the AI analyzes your narrative, extracting key information about your experience, skills, and background.
 
 ### 4. Organized Data Review
-![Organized Wisdom](screenshots/04-organized-wisdom.png)
 Review and refine your organized data across Philosophy, Work Experience, Projects, Background, and Skills. Each section is fully editable.
 
 ### 5. Job Details Input
@@ -56,7 +55,6 @@ Provide the job description and optional custom instructions. The AI will analyz
 Edit your generated cover letter with rich text formatting tools. Make it perfect before downloading.
 
 ### 7. PDF Export
-![PDF Preview](screenshots/07-pdf-preview.png)
 Download your cover letter as a professionally formatted PDF with proper typography and layout.
 
 ## 🚀 Getting Started

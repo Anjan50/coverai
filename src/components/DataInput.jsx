@@ -12,27 +12,27 @@ const DataInput = ({ userData, setUserData, onNext }) => {
     }
   }, [userData]);
 
-  const exampleParagraph = `Anjan Diyora
-github.com/anjan50 | linkedin.com/in/anjandiyora | anjandiyora.tech | diyoraanjan@gmail.com | (919) 527 4100
+  const exampleParagraph = `Jordan Example
+github.com/example | linkedin.com/in/example | jordan@example.com | (555) 555-0100
 
 Summary
-Software Engineer with 3+ years building scalable microservices and cloud-native products across React/Next.js, Spring Boot/Node.js, and Python. Ship to AWS/GCP with Docker/Kubernetes, Terraform, and CI/CD. Hands-on in HIPAA healthcare claims portals and fintech risk analytics; LLM/RAG systems using LangChain, PyTorch, SageMaker and Vertex AI. Strengths in performance tuning, observability, and data pipelines (Kafka/Redis), plus pragmatic cost optimization and product focus.
+Software Engineer with 3+ years building web applications and backend services with React, Node.js and Python. Comfortable with Docker, cloud deployment and CI/CD.
 
 Experience
-SVTronics, Inc. | Software Analyst	Dallas, TX | Jun 2025 – Current
-Developed automated Python scripts for PCB circuit validation, integrating real-time test results with internal ERP system; reduced manual testing time by 40% and improved overall hardware debugging accuracy.
+Example Company | Software Engineer	Springfield | Jun 2023 – Current
+Built Python tools that check incoming data and report problems early; worked with the operations team to replace a manual spreadsheet process.
 
-Projects & Research
-ResAI - AI-Powered Resume Builder | Next.js, TypeScript, Gemini API, Claude API, ChatGPT API, AI Integration	
-Multi-AI integration (Gemini, Claude, ChatGPT) for precision-crafted resumes, bridging opportunity gaps.
+Projects
+Recipe Finder | React, Node.js, PostgreSQL
+Search app that suggests recipes from the ingredients a user already has.
 
 Skills
-Programming Languages: Java, Python, JavaScript, TypeScript, C++, Go
-Frameworks & Libraries: Spring Boot, Angular, React, Node.js, Flask, Next.js, Tailwind CSS, PyTorch
+Programming Languages: Python, JavaScript, TypeScript, Java
+Frameworks & Libraries: React, Node.js, Flask, Next.js
 
 Education
-North Carolina State University 	Raleigh, NC | May 2025
-M.S. in Computer Science	GPA: 3.5/4.0`;
+Example University	Springfield | May 2023
+B.S. in Computer Science`;
 
   const handleInputChange = (e) => {
     setInputText(e.target.value);
