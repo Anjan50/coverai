@@ -9,11 +9,11 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
   
   // Editable applicant data
   const [applicantData, setApplicantData] = useState({
-    name: 'Anjan Diyora',
-    degree: 'Masters in Computer Science',
-    university: 'North Carolina State University',
-    phone: '(919) 527-4100',
-    email: 'diyoraanjan@gmail.com'
+    name: '',
+    degree: '',
+    university: '',
+    phone: '',
+    email: ''
   });
 
   // Extract company name from job description
@@ -110,7 +110,7 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
       jobDescription: jobDescription,
       organizedData: organizedData,
       createdAt: new Date().toISOString(),
-      fileName: customFileName.trim() || `Anjan_cover_${(companyName || 'company').replace(/[^a-zA-Z0-9\s]/g, '').replace(/\s+/g, '_').toLowerCase()}.pdf`
+      fileName: customFileName.trim() || `cover_letter_${(companyName || 'company').replace(/[^a-zA-Z0-9\s]/g, '').replace(/\s+/g, '_').toLowerCase()}.pdf`
     };
 
     console.log('Saving new letter:', newLetter);
@@ -238,16 +238,18 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
         doc.setFontSize(11);
         doc.setFont('helvetica', 'normal');
         doc.setTextColor(0, 0, 0);
-        doc.text(applicantName, margin, yPosition);
-        yPosition += 5;
-        doc.text(applicantData.degree, margin, yPosition);
-        yPosition += 5;
-        doc.text(applicantData.university, margin, yPosition);
-        yPosition += 5;
-        doc.text(`Phone: ${applicantData.phone}`, margin, yPosition);
-        yPosition += 5;
-        doc.text(`Email: ${applicantData.email}`, margin, yPosition);
-        yPosition += 8;
+        const contactLines = [
+          applicantName,
+          applicantData.degree,
+          applicantData.university,
+          applicantData.phone && `Phone: ${applicantData.phone}`,
+          applicantData.email && `Email: ${applicantData.email}`
+        ].filter(Boolean); // skip details the user left blank
+        contactLines.forEach((line) => {
+          doc.text(line, margin, yPosition);
+          yPosition += 5;
+        });
+        yPosition += 3;
 
         // Date (Top Right)
         doc.text(today, pageWidth - margin, margin, { align: 'right' });
@@ -364,13 +366,13 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
       yPosition += 8;
       doc.text(applicantName, margin, yPosition);
       
-      // Generate filename - Anjan_cover_companyname format
+      // Generate filename - cover_letter_companyname format
       const cleanCompanyName = finalCompanyName
         .replace(/[^a-zA-Z0-9\s]/g, '')
         .replace(/\s+/g, '_')
         .toLowerCase();
       
-      const defaultFileName = `Anjan_cover_${cleanCompanyName}.pdf`;
+      const defaultFileName = `cover_letter_${cleanCompanyName}.pdf`;
       const finalFileName = customFileName.trim() ? `${customFileName.trim()}.pdf` : defaultFileName;
       
       doc.save(finalFileName);
@@ -454,7 +456,7 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
               className="form-input"
               value={applicantData.phone}
               onChange={(e) => setApplicantData({...applicantData, phone: e.target.value})}
-              placeholder="e.g., (919) 527-4100"
+              placeholder="e.g., (555) 555-0100"
             />
           </div>
           
@@ -513,7 +515,7 @@ const DownloadButton = ({ letter, organizedData, jobDescription, onLoadSavedLett
             fontSize: '0.9rem', 
             fontStyle: 'italic' 
           }}>
-            Used only for PDF filename (Anjan_cover_companyname.pdf). Not displayed in PDF content.
+            Used only for PDF filename (cover_letter_companyname.pdf). Not displayed in PDF content.
           </p>
         </div>
 
